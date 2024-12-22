@@ -1,4 +1,4 @@
-import { NextResponse, NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 import { Redis } from "@upstash/redis"
 
 const STRAVA_CLIENT_ID = process.env.STRAVA_CLIENT_ID;
@@ -11,7 +11,7 @@ const redis = new Redis({
   token: process.env.KV_REST_API_TOKEN,
 });
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   const tokens = await getValidAccessToken(BK_ID);
 
   if (!tokens) {
