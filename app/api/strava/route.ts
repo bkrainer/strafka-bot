@@ -24,7 +24,7 @@ export async function GET() {
 }
   
 async function getValidAccessToken(userId: string) {
-  let t: Token = await redis.get(`strava:${userId}`) as Token;
+  const t: Token = await redis.get(`strava:${userId}`) as Token;
   if (!t) {
     return t;
   }
