@@ -12,9 +12,6 @@ const redis = new Redis({
 });
 
 export async function GET(request: NextRequest) {
-  const { searchParams } = new URL(request.url);
-  const code = searchParams.get('code');
-
   const tokens = await getValidAccessToken(BK_ID);
 
   if (!tokens) {
