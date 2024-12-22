@@ -24,12 +24,12 @@ export async function GET() {
 }
   
 async function getValidAccessToken(userId: string) {
-  const tokens: any = await redis.get(`strava:${userId}`);
-  if (!tokens) {
-    return tokens;
+  let t: Token = await redis.get(`strava:${userId}`) as Token;
+  if (!t) {
+    return t;
   }
   
-  let { access_token, refresh_token, expires_at } = tokens;
+  let { access_token, refresh_token, expires_at } = t;
 
   // If the access token is expired, refresh it
   if (Date.now() > expires_at * 1000) {
@@ -42,7 +42,7 @@ async function getValidAccessToken(userId: string) {
     await redis.set(`strava:${userId}`, { access_token, refresh_token, expires_at });
   }
 
-  return tokens;
+  return t;
 }
 
 async function refreshToken(refresh_token: string) {
@@ -62,4 +62,10 @@ async function refreshToken(refresh_token: string) {
   }
 
   return response.json();
+}
+
+class Token {
+  access_token: string = "";
+  refresh_token: string = "";
+  expires_at: number = 0;
 }
