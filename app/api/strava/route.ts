@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Redis } from "@upstash/redis"
+import fetch from 'node-fetch';
 
 const STRAVA_CLIENT_ID = process.env.STRAVA_CLIENT_ID;
 const STRAVA_CLIENT_SECRET = process.env.STRAVA_CLIENT_SECRET;
@@ -43,7 +44,7 @@ async function getValidAccessToken(userId: string) {
 
   // If the access token is expired, refresh it
   if (Date.now() > expires_at * 1000) {
-    const newTokens = await refreshToken(refresh_token);
+    const newTokens: Token = await refreshToken(refresh_token) as Token;
     access_token = newTokens.access_token;
     refresh_token = newTokens.refresh_token;
     expires_at = newTokens.expires_at;
