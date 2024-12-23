@@ -29,6 +29,7 @@ export async function GET() {
     headers: { 'Authorization': `Bearer ${access_token}`}
   });
 
+  /* eslint-disable @typescript-eslint/no-explicit-any */
   const json:any = await response.json();
   const activityId = json[0]['id'];
 
