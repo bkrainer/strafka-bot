@@ -24,8 +24,10 @@ export async function GET() {
     return NextResponse.redirect(authUrl);
   }
 
+  /* eslint-disable @typescript-eslint/no-explicit-any */
   const activities: any = await getAllActivities(access_token);
   const activityId = activities[0]["id"];
+  /* eslint-disable @typescript-eslint/no-explicit-any */
   const activity:any = await getActivity(activityId, access_token);
   
   return NextResponse.json(activity);
