@@ -30,8 +30,6 @@ export async function GET(request: NextRequest) {
         }
     
         const { access_token, refresh_token, expires_at, athlete } = await tokenResponse.json();
-
-        console.log(JSON.stringify(athlete));
     
         // Store the tokens using the athlete's ID as the key
         await redis.set(`strava:${athlete.id}`, { access_token, refresh_token, expires_at });
