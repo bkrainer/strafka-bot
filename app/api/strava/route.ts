@@ -8,7 +8,7 @@ const AUTH_REDIRECT_URI = `${process.env.BASE_URI}/api/strava/exchange_token`;
 const BK_ID = "61059475";
 
 const ALL_ACTIVITIES_URL = "https://www.strava.com/api/v3/athlete/activities";
-const ACTIVITY_BY_ID = "https://www.strava.com/api/v3/activities/";
+const ACTIVITY_BY_ID = "https://www.strava.com/api/v3/activities";
 
 const redis = new Redis({
   url: process.env.KV_REST_API_URL,
@@ -16,32 +16,22 @@ const redis = new Redis({
 });
 
 export async function GET() {
-  const tokens: Token = await getValidAccessToken(BK_ID);
-  const { access_token } = tokens;
+  const tokens = await getValidAccessToken(BK_ID) as Token;
+  const access_token = tokens.access_token;
+
   if (!tokens) {
     // If no code is present, redirect to Strava for authentication
     const authUrl = `https://www.strava.com/oauth/authorize?client_id=${STRAVA_CLIENT_ID}&redirect_uri=${AUTH_REDIRECT_URI}&response_type=code&scope=activity:read_all,activity:write`;
     return NextResponse.redirect(authUrl);
   }
 
-  const response = await fetch(ALL_ACTIVITIES_URL, {
-    method: 'GET',
-    headers: { 'Authorization': `Bearer ${access_token}`}
-  });
-
   /* eslint-disable @typescript-eslint/no-explicit-any */
-  const json:any = await response.json();
-  const activityId = json[0]['id'];
-
-  const activity = await fetch(`${ACTIVITY_BY_ID}/${activityId}`, {
-    method: 'GET',
-    headers: { 'Authorization': `Bearer ${access_token}`}
-  });
-
-  const activityJson = await activity.json();
-  console.log(JSON.stringify(activityJson));
+  const activities: any = await getAllActivities(access_token);
+  const activityId = activities[0]["id"];
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const activity:any = await getActivity(activityId, access_token);
   
-  return NextResponse.json(tokens);
+  return NextResponse.json(activity);
 }
   
 async function getValidAccessToken(userId: string) {
@@ -61,6 +51,7 @@ async function getValidAccessToken(userId: string) {
 
     // Store the new tokens
     await redis.set(`strava:${userId}`, { access_token, refresh_token, expires_at });
+    return newTokens;
   }
 
   return t;
@@ -83,6 +74,24 @@ async function refreshToken(refresh_token: string) {
   }
 
   return response.json();
+}
+
+async function getAllActivities(access_token: string) {
+  const response = await fetch(ALL_ACTIVITIES_URL, {
+    method: 'GET',
+    headers: { 'Authorization': `Bearer ${access_token}`}
+  });
+
+  return response.json();
+}
+
+async function getActivity(id: number, access_token: string) {
+  const activity = await fetch(`${ACTIVITY_BY_ID}/${id}`, {
+    method: 'GET',
+    headers: { 'Authorization': `Bearer ${access_token}`}
+  });
+
+  return activity.json();
 }
 
 class Token {
