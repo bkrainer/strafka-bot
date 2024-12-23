@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server';
 import { Redis } from "@upstash/redis"
+import fetch from 'node-fetch';
 
 const STRAVA_CLIENT_ID = process.env.STRAVA_CLIENT_ID;
 const STRAVA_CLIENT_SECRET = process.env.STRAVA_CLIENT_SECRET;
 const AUTH_REDIRECT_URI = `${process.env.BASE_URI}/api/strava/exchange_token`;
 const BK_ID = "61059475";
+
+const ALL_ACTIVITIES_URL = "https://www.strava.com/api/v3/athlete/activities";
+const ACTIVITY_BY_ID = "https://www.strava.com/api/v3/activities/";
 
 const redis = new Redis({
   url: process.env.KV_REST_API_URL,
@@ -12,14 +16,31 @@ const redis = new Redis({
 });
 
 export async function GET() {
-  const tokens = await getValidAccessToken(BK_ID);
-
+  const tokens: Token = await getValidAccessToken(BK_ID);
+  const { access_token } = tokens;
   if (!tokens) {
     // If no code is present, redirect to Strava for authentication
     const authUrl = `https://www.strava.com/oauth/authorize?client_id=${STRAVA_CLIENT_ID}&redirect_uri=${AUTH_REDIRECT_URI}&response_type=code&scope=activity:read_all,activity:write`;
     return NextResponse.redirect(authUrl);
   }
 
+  const response = await fetch(ALL_ACTIVITIES_URL, {
+    method: 'GET',
+    headers: { 'Authorization': `Bearer ${access_token}`}
+  });
+
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const json:any = await response.json();
+  const activityId = json[0]['id'];
+
+  const activity = await fetch(`${ACTIVITY_BY_ID}/${activityId}`, {
+    method: 'GET',
+    headers: { 'Authorization': `Bearer ${access_token}`}
+  });
+
+  const activityJson = await activity.json();
+  console.log(JSON.stringify(activityJson));
+  
   return NextResponse.json(tokens);
 }
   
@@ -33,7 +54,7 @@ async function getValidAccessToken(userId: string) {
 
   // If the access token is expired, refresh it
   if (Date.now() > expires_at * 1000) {
-    const newTokens = await refreshToken(refresh_token);
+    const newTokens: Token = await refreshToken(refresh_token) as Token;
     access_token = newTokens.access_token;
     refresh_token = newTokens.refresh_token;
     expires_at = newTokens.expires_at;
