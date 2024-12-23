@@ -27,7 +27,8 @@ export async function POST(request: NextRequest) {
                 const description = structured.description + "\n\nbeep boop. this was auto-generated.";
                 const response = await updateActivity(id, name, description, accessToken);
                 console.log(JSON.stringify(response));
-            } catch (_) {
+            } catch (error) {
+                console.log(JSON.stringify(error));
                 const name = "error";
                 const { id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } = activity;
                 const d = JSON.stringify({ id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } );
