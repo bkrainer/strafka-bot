@@ -25,7 +25,7 @@ export async function updateActivity(id: number, name: string, description: stri
     const response = await fetch(`${ACTIVITY_BY_ID}/${id}`, {
         method: 'PUT',
         headers: { 'Authorization': `Bearer ${access_token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, description})
+        body: JSON.stringify({ name, description })
     });
     return response;
 }
