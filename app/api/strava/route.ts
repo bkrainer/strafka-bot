@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getValidAccessToken, Token } from "../../../lib/Token";
-import { getActivity, getAllActivities } from "../../../lib/Strava"; 
+import { getActivity, getAllActivities } from "../../../lib/Strava";
+import { generateStravaStuff } from "../../../lib/Gemini";
 
 const STRAVA_CLIENT_ID = process.env.STRAVA_CLIENT_ID;
 const AUTH_REDIRECT_URI = `${process.env.BASE_URI}/api/strava/exchange_token`;
@@ -21,6 +22,8 @@ export async function GET() {
   const activityId = activities[0]["id"];
   /* eslint-disable @typescript-eslint/no-explicit-any */
   const activity:any = await getActivity(activityId, access_token);
+
+  const result = await generateStravaStuff(activity);
   
-  return NextResponse.json(activity);
+  return NextResponse.json(JSON.parse(result));
 }
