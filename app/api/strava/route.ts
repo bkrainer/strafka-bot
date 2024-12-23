@@ -1,11 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Redis } from "@upstash/redis"
 import fetch from 'node-fetch';
-import OpenAI from "openai";
-
-const openai = new OpenAI({
-  apiKey: process.env.OPEN_AI_API_KEY,
-});
 
 const STRAVA_CLIENT_ID = process.env.STRAVA_CLIENT_ID;
 const STRAVA_CLIENT_SECRET = process.env.STRAVA_CLIENT_SECRET;
