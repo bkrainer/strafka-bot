@@ -1,6 +1,7 @@
 import { NextResponse, NextRequest } from 'next/server';
 import { getActivity, updateActivity } from '../../../../../lib/Strava';
 import { getValidAccessToken } from "../../../../../lib/Token";
+import { generateStravaStuff } from "../../../../../lib/Gemini";
 
 export async function GET(request: NextRequest) {
     const url = new URL(request.url);
@@ -19,11 +20,21 @@ export async function POST(request: NextRequest) {
         if (desc) {
             console.log(desc);
         } else {
-            const name = "test";
-            const { id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } = activity;
-            const d = JSON.stringify({ id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } );
-            const response = await updateActivity(id, name, d, accessToken);
-            console.log(JSON.stringify(response));
+            try {
+                const output = await generateStravaStuff(activity);
+                const structured = JSON.parse(output);
+                const name = structured.name;
+                const description = structured.description + "\n\nbeep boop. this was auto-generated.";
+                const response = await updateActivity(id, name, description, accessToken);
+                console.log(JSON.stringify(response));
+            } catch (error) {
+                console.log(JSON.stringify(error));
+                const name = "error";
+                const { id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } = activity;
+                const d = JSON.stringify({ id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } );
+                const response = await updateActivity(id, name, d, accessToken);
+                console.log(JSON.stringify(response));
+            }
         }
     } else {
         console.log(data);
