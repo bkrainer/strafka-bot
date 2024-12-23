@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
         if (desc) {
             console.log(desc);
         } else {
-            const name = "Strava API Test";
+            const name = "test";
             const { id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } = activity;
             const d = JSON.stringify({ id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } );
             const response = await updateActivity(id, name, d, accessToken);
