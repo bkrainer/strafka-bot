@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
         const id = data['object_id'];
         const accessToken = (await getValidAccessToken(data['owner_id'])).access_token;
         /* eslint-disable @typescript-eslint/no-explicit-any */
-        const activity:any = getActivity(id, accessToken);
+        const activity:any = await getActivity(id, accessToken);
         const desc:string|undefined = activity['description'] as string;
         if (desc) {
             console.log(desc);
