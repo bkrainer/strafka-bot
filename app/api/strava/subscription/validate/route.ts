@@ -15,8 +15,8 @@ export async function POST(request: NextRequest) {
         const accessToken = (await getValidAccessToken(data['owner_id'])).access_token;
         /* eslint-disable @typescript-eslint/no-explicit-any */
         const activity:any = getActivity(id, accessToken);
-        const desc:string = activity['description'] as string;
-        if (desc === null || desc.trim() === "") {
+        const desc:string|undefined = activity['description'] as string;
+        if (desc) {
             const name = "Strava API Test";
             const { id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } = activity;
             const d = JSON.stringify({ id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } );
