@@ -1,6 +1,6 @@
 import { NextResponse, NextRequest } from 'next/server';
 import { getActivity, updateActivity } from '../../../../../lib/Strava';
-import { getValidAccessToken, Token } from "../../../../../lib/Token";
+import { getValidAccessToken } from "../../../../../lib/Token";
 
 export async function GET(request: NextRequest) {
     const url = new URL(request.url);
@@ -13,8 +13,9 @@ export async function POST(request: NextRequest) {
     if (data['object_type'] === 'activity' && data['aspect_type'] === 'create') {
         const id = data['object_id'];
         const accessToken = (await getValidAccessToken(data['owner_id'])).access_token;
+        /* eslint-disable @typescript-eslint/no-explicit-any */
         const activity:any = getActivity(id, accessToken);
-        let desc:string = activity['description'] as string;
+        const desc:string = activity['description'] as string;
         if (desc === null || desc.trim() === "") {
             const name = "Strava API Test";
             const { id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } = activity;
