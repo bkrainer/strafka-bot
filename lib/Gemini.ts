@@ -7,6 +7,7 @@ const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export async function generateStravaStuff(activity:any) {
     activity['gear'] = null;
+    activity['description'] = null;
     const result = await model.generateContent(
     `
       You are a description generator for Strava activities. 
@@ -19,6 +20,8 @@ export async function generateStravaStuff(activity:any) {
   
       Use the latitude and longitude to reference the specific town/city/country where the run took place.
       Make the description relevant to the time of day and date so the descriptions don't become redundant.
+
+      Keep the description to around 100-200 words.
 
       Return your response using this JSON schema:
       { 'title':string, 'description':string }
