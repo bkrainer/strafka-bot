@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
             try {
                 const output = await generateStravaStuff(activity);
                 const structured = JSON.parse(output);
-                const name = structured.name;
+                const name = structured.title;
                 const description = structured.description + "\n\nbeep boop. this was auto-generated.";
                 const response = await updateActivity(id, name, description, accessToken);
                 console.log(JSON.stringify(response));
