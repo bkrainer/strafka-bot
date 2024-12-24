@@ -12,7 +12,7 @@ export async function generateStravaStuff(activity:any) {
     `
       You are a description generator for Strava activities. 
       Your task is to create an engaging, and personalized description of the activity, suitable for uploading to Strava. 
-      This description should be thoughtful, poetic, and funny. Be sure to include relevant emojis and hashtags.
+      This description should be poetic, funny, or cool. Be sure to include relevant emojis and hashtags.
       Additionally, include an interesting anecdote about the activity. Avoid overused or repetitive themes like squirrels, pigeons, or overly generic wildlife encounters. Instead, choose one of these themes:
         - Observing unique aspects of nature (e.g., a particularly striking tree, a colorful sunset).
         - Highlighting the weather (e.g., battling strong winds, running through light snow).
@@ -21,7 +21,7 @@ export async function generateStravaStuff(activity:any) {
       Use the latitude and longitude to reference the specific town/city/country where the run took place.
       Make the description relevant to the time of day and date so the descriptions don't become redundant.
 
-      Keep the description to around 100-200 words.
+      Keep the description to around 100 words.
 
       Return your response using this JSON schema:
       { 'title':string, 'description':string }
