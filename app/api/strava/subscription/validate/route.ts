@@ -19,11 +19,30 @@ export async function POST(request: NextRequest) {
         if (desc) {
             console.log(desc);
         } else {
+<<<<<<< Updated upstream
             const name = "test";
             const { id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } = activity;
             const d = JSON.stringify({ id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } );
             const response = await updateActivity(id, name, d, accessToken);
             console.log(JSON.stringify(response));
+=======
+            try {
+                const output = await generateStravaStuff(activity);
+                const structured = JSON.parse(output);
+                console.log(JSON.stringify(structured));
+                const name = structured.title;
+                const description = structured.description + "\n\nbeep boop. this was auto-generated.";
+                const response = await updateActivity(id, name, description, accessToken);
+                console.log(JSON.stringify(response));
+            } catch (error) {
+                console.log(JSON.stringify(error));
+                const name = "error";
+                const { id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } = activity;
+                const d = JSON.stringify({ id, athlete, distance, moving_time, total_elevation_gain, sport_type, kudos_count, average_speed, max_speed, calories } );
+                const response = await updateActivity(id, name, d, accessToken);
+                console.log(JSON.stringify(response));
+            }
+>>>>>>> Stashed changes
         }
     } else {
         console.log(data);
