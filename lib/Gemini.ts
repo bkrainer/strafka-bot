@@ -11,14 +11,14 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash-exp" });
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-export async function generateStravaStuff(activity:any) {
+export async function generateStravaStuff(activity:any, stayOnCurrentChapter:boolean, resetChapter:boolean) {
     activity['gear'] = null;
     activity['description'] = null;
     activity['name'] = null;
 
     let previousChapter:string = await redis.get("previous_chapter") as string;
     let previousChapterTitle:string = await redis.get("previous_chapter_title") as string;
-    if (!previousChapter) {
+    if (!previousChapter || resetChapter) {
       previousChapter = "";
       previousChapterTitle = "Chapter 0";
     }
@@ -57,6 +57,14 @@ export async function generateStravaStuff(activity:any) {
     }
 
     const structured = JSON.parse(output);
+    if (resetChapter) {
+      await redis.set("previous_chapter", "");
+      await redis.set("previous_chapter_title", "");
+    }
+    if(stayOnCurrentChapter) {
+      return structured;
+    }
+
     await redis.set("previous_chapter", structured.description);
     await redis.set("previous_chapter_title", structured.chapter_title);
 
