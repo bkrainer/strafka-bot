@@ -17,11 +17,14 @@ export async function generateStravaStuff(activity:any) {
     activity['name'] = null;
 
     let previousChapter:string = await redis.get("previous_chapter") as string;
+    let previousChapterTitle:string = await redis.get("previous_chapter_title") as string;
     if (!previousChapter) {
       previousChapter = "";
+      previousChapterTitle = "Chapter 0";
     }
 
     console.log(previousChapter);
+    console.log(previousChapterTitle);
 
     const result = await model.generateContent(
     `
@@ -37,6 +40,7 @@ export async function generateStravaStuff(activity:any) {
       Use a lot of emojis throughout.
 
       It should also pick up where the previous chapter left off. Here is the text of the previous chapter: ${previousChapter}
+      The chapter titles should be numbered, increasing by 1 each time, and follow the format Chapter X: <CHAPTER_NAME>. Here is the previous chapter title: ${previousChapterTitle}
 
       Return your response using this JSON schema:
       { 'chapter_title':string, 'description':string }
@@ -54,6 +58,7 @@ export async function generateStravaStuff(activity:any) {
 
     const structured = JSON.parse(output);
     await redis.set("previous_chapter", structured.description);
+    await redis.set("previous_chapter_title", structured.chapter_title);
 
     return structured;
 }
