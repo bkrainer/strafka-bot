@@ -23,8 +23,8 @@ export async function generateStravaStuff(activity:any, stayOnCurrentChapter:boo
       previousChapterTitle = "Chapter 0";
     }
 
-    console.log(previousChapter);
     console.log(previousChapterTitle);
+    console.log(previousChapter);
 
     const result = await model.generateContent(
     `
