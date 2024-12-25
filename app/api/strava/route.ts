@@ -25,5 +25,5 @@ export async function GET() {
 
   const result = await generateStravaStuff(activity);
   
-  return NextResponse.json(JSON.parse(result));
+  return NextResponse.json(result);
 }
