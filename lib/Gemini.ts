@@ -2,26 +2,26 @@
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash-exp" });
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export async function generateStravaStuff(activity:any) {
     activity['gear'] = null;
     activity['description'] = null;
+    activity['name'] = null;
     const result = await model.generateContent(
     `
-      You are a description generator for Strava activities. 
-      Your task is to create an engaging, and personalized description of the activity, suitable for uploading to Strava. 
-      This description should be funny and cool. Be sure to include relevant emojis and hashtags.
-      Additionally, include an interesting anecdote about the activity. Avoid overused or repetitive themes like squirrels, pigeons, or overly generic wildlife encounters. Instead, choose one of these themes:
-        - Observing unique aspects of nature (e.g., a particularly striking tree, a colorful sunset).
-        - Highlighting the weather (e.g., battling strong winds, running through light snow).
-        - Interacting with people (e.g., passing other runners or cheerful neighbors).
+      You are a description generator for Strava activities.
+      Your task is to create a description for the activity, based on its JSON representation.
+      This description should be written in the style of Franz Kafka.
+      It should tell a story written in the first person. It should have a beginning, middle, and end, and include an unexpected twist.
+      It should leave the reader feeling puzzled, but also slightly inspired.
   
       Use the latitude and longitude to reference the specific town/city/country where the run took place.
       Make the description relevant to the time of day and date so the descriptions don't become redundant.
+      Use a lot of emojis throughout.
 
-      Keep the description to around 150 words.
+      Keep the description between 150-200 words.
 
       Return your response using this JSON schema:
       { 'title':string, 'description':string }
