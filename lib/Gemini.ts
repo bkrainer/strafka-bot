@@ -52,7 +52,7 @@ export async function generateStravaStuff(activity:any) {
         output = output.trim();
     }
 
-    let structured = JSON.parse(output);
+    const structured = JSON.parse(output);
     await redis.set("previous_chapter", structured.description);
 
     return structured;
