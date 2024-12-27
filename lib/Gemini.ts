@@ -36,6 +36,7 @@ export async function generateStravaStuff(activity:any, stayOnCurrentChapter:boo
       It should end with a cliff hanger.
   
       Use the latitude and longitude to reference the specific town/city/country where the run took place.
+      Try to avoid outputting GPS coordinates if possible.
       Make the description relevant to the time of day and date so the descriptions don't become redundant.
       Use a lot of emojis throughout.
 
