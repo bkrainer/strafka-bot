@@ -39,7 +39,7 @@ export async function generateStravaStuff(activity:any, stayOnCurrentChapter:boo
       Make the description relevant to the time of day and date so the descriptions don't become redundant.
       Use a lot of emojis throughout.
 
-      It should also pick up where the previous chapter left off. Here is the text of the previous chapter: ${previousChapter}
+      It should also pick up where the previous chapter left off, and resolve the previous chapter's cliff hanger. Here is the text of the previous chapter: ${previousChapter}
       The chapter titles should be numbered, increasing by 1 each time, and follow the format Chapter X: <CHAPTER_NAME>. Here is the previous chapter title: ${previousChapterTitle}
 
       Return your response using this JSON schema:
