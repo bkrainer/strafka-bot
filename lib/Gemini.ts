@@ -14,7 +14,6 @@ const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash-exp" });
 export async function generateStravaStuff(activity:any, stayOnCurrentChapter:boolean, resetChapter:boolean) {
     activity['gear'] = null;
     activity['description'] = null;
-    activity['name'] = null;
 
     let previousChapter:string = await redis.get("previous_chapter") as string;
     let previousChapterTitle:string = await redis.get("previous_chapter_title") as string;
@@ -31,7 +30,7 @@ export async function generateStravaStuff(activity:any, stayOnCurrentChapter:boo
       You are a description generator for Strava activities.
       Your task is to create a title and description for the activity, based on its JSON representation.
       This description should be written in the style of Franz Kafka.
-      It should be a 150 word chapter as part of a larger story.
+      It should be a 100 word chapter as part of a larger story.
       It should be written in the first person.
       It should end with a cliff hanger.
   
